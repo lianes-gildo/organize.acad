@@ -1,0 +1,560 @@
+:root {
+    --bg-main: #0F172A;
+    --bg-card: #1E293B;
+    --accent: #38BDF8;
+    --accent-glow: rgba(56, 189, 248, 0.3);
+    --gold: #FFD700;
+    --gold-glow: rgba(255, 215, 0, 0.3);
+    --success: #22C55E;
+    --error: #EF4444;
+    --text-primary: #F8FAFC;
+    --text-secondary: #94A3B8;
+    --glass: rgba(30, 41, 59, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Mouse Glow Effect */
+#mouse-glow {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    z-index: 9999;
+    filter: blur(80px);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+body:hover #mouse-glow {
+    opacity: 1;
+}
+
+/* Glassmorphism Navbar */
+.navbar-custom {
+    background: var(--glass);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--glass-border);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    padding: 1rem 0;
+    z-index: 2000;
+    /* Higher z-index to stay above perspective containers */
+}
+
+.navbar-custom.scrolled {
+    margin-top: 1rem;
+    border-radius: 50px;
+    width: 90%;
+    left: 5%;
+    padding: 0.8rem 1.5rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.nav-link {
+    color: var(--text-secondary) !important;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--accent) !important;
+}
+
+/* Navbar Chevron Animation */
+.dropdown-toggle::after {
+    display: inline-block;
+    margin-left: 0.255em;
+    vertical-align: 0.255em;
+    content: "";
+    border-top: 0.3em solid;
+    border-right: 0.3em solid transparent;
+    border-bottom: 0;
+    border-left: 0.3em solid transparent;
+    transition: transform 0.3s ease;
+}
+
+.dropdown.show .dropdown-toggle::after {
+    transform: rotate(180_deg);
+}
+
+/* Hero Section */
+.hero-section {
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-glow {
+    position: absolute;
+    top: -10%;
+    right: -10%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+    filter: blur(60px);
+    z-index: -1;
+}
+
+#typing-text {
+    display: inline-block;
+    min-height: 1.1em;
+    vertical-align: bottom;
+    position: relative;
+    transition: width 0.1s;
+}
+
+.typing-cursor {
+    display: inline-block;
+    width: 2px;
+    height: 0.8em;
+    background-color: var(--accent);
+    margin-left: 4px;
+    vertical-align: middle;
+    animation: blink 1s infinite;
+}
+
+.btn-primary-custom {
+    background: var(--accent);
+    color: var(--bg-main);
+    border: none;
+    padding: 0.8rem 2rem;
+    border-radius: 12px;
+    font-weight: 600;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.btn-primary-custom:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 20px var(--accent-glow);
+    background: #7dd3fc;
+}
+
+/* Cards */
+.card-glass {
+    background: var(--bg-card);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 2rem;
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.card-glass:hover {
+    transform: translateY(-10px) scale(1.02);
+    border-color: var(--accent);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Notification Bell Shake */
+@keyframes shake {
+    0% {
+        transform: rotate(0);
+    }
+
+    15% {
+        transform: rotate(10deg);
+    }
+
+    30% {
+        transform: rotate(-10deg);
+    }
+
+    45% {
+        transform: rotate(10deg);
+    }
+
+    60% {
+        transform: rotate(-10deg);
+    }
+
+    75% {
+        transform: rotate(5deg);
+    }
+
+    85% {
+        transform: rotate(-5deg);
+    }
+
+    100% {
+        transform: rotate(0);
+    }
+}
+
+.bell-shake {
+    animation: shake 1s infinite;
+}
+
+.notif-badge {
+    padding: 2px 6px;
+    font-size: 0.65rem;
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    border: 2px solid var(--bg-main);
+}
+
+/* 3D Perspective Container */
+.perspective-container {
+    perspective: 1500px;
+}
+
+.perspective-element {
+    transition: transform 0.1s ease-out;
+    transform-style: preserve-3d;
+}
+
+/* Notification Styles */
+.notif-item {
+    padding: 1rem;
+    border-left: 4px solid var(--accent);
+    background: rgba(255, 255, 255, 0.05);
+    margin-bottom: 0.5rem;
+    border-radius: 0 8px 8px 0;
+}
+
+/* Schedule Timetable Grid (Excel Style) */
+.schedule-grid {
+    display: grid;
+    grid-template-columns: 80px repeat(6, minmax(90px, 1fr));
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    overflow: hidden;
+    background: rgba(15, 23, 42, 0.5);
+    min-width: 620px;
+    /* Ensures all 7 columns are always visible */
+}
+
+.grid-header {
+    background: var(--bg-card);
+    padding: 10px;
+    text-align: center;
+    border-bottom: 2px solid var(--accent);
+    font-weight: 700;
+    font-size: 0.8rem;
+    color: var(--accent);
+}
+
+.grid-cell {
+    padding: 15px 10px;
+    border: 0.5px solid var(--glass-border);
+    min-height: 80px;
+    font-size: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    transition: background 0.2s;
+}
+
+.grid-cell:hover:not(.grid-header):not(.grid-time) {
+    background: rgba(56, 189, 248, 0.05);
+}
+
+.grid-time {
+    background: rgba(15, 23, 42, 0.8);
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-align: center;
+}
+
+.discipline-tag {
+    background: var(--accent-glow);
+    border-left: 3px solid var(--accent);
+    padding: 5px;
+    border-radius: 4px;
+    margin-bottom: 2px;
+}
+
+/* Mobile scroll for schedule modal */
+#scheduleModal .modal-body {
+    overflow-x: hidden;
+    /* let the inner wrapper scroll, not the body */
+    padding: 1rem;
+}
+
+#schedule-capture-area .table-responsive {
+    overflow-x: auto;
+    overflow-y: visible;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x;
+    scroll-behavior: smooth;
+    /* visual affordance: slight inset shadow on right to hint scrollability */
+    background:
+        linear-gradient(to right, rgba(15, 23, 42, 0.5) 0%, transparent 30px) left center,
+        linear-gradient(to left, rgba(15, 23, 42, 0.5) 0%, transparent 30px) right center;
+    background-attachment: local, local;
+    background-repeat: no-repeat;
+}
+
+.locked-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(8px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    border-radius: 20px;
+}
+
+/* Modal Amplification */
+#scheduleModal .modal-content {
+    background: #0f172a;
+    border: 1px solid var(--accent);
+}
+
+@keyframes blink {
+    50% {
+        border-color: transparent;
+    }
+}
+
+/* Image Modal */
+.image-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.9);
+    z-index: 10000;
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+
+.image-modal img {
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: 20px;
+    box-shadow: 0 0 50px rgba(56, 189, 248, 0.2);
+}
+
+.modal-header-custom {
+    position: absolute;
+    top: 20px;
+    left: 0;
+    width: 100%;
+    padding: 0 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Responsive & Content Fixes */
+main {
+    padding-top: 80px;
+    /* Base padding for fixed navbar */
+}
+
+@media (max-width: 991px) {
+    .navbar-custom {
+        padding: 0.8rem 0;
+    }
+
+    .navbar-collapse {
+        background: var(--bg-main);
+        margin-top: 1rem;
+        padding: 1.5rem;
+        border-radius: 20px;
+        border: 1px solid var(--glass-border);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .navbar-custom.scrolled {
+        width: 90%;
+        left: 5%;
+        margin-top: 1rem;
+        border-radius: 50px;
+    }
+}
+
+@media (max-width: 768px) {
+    main {
+        padding-top: 60px;
+    }
+
+    .display-2 {
+        font-size: 2.5rem;
+    }
+
+    .hero-section {
+        min-height: auto;
+        padding: 80px 0 40px;
+        text-align: center;
+    }
+
+    #hero-text {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    #hero-text .badge {
+        margin-bottom: 1rem !important;
+    }
+
+    #hero-text p {
+        padding-right: 0 !important;
+        margin-bottom: 2rem !important;
+    }
+
+    #hero-text .d-flex.flex-wrap {
+        justify-content: center;
+    }
+
+    #hero-text .mt-5.d-flex {
+        justify-content: center;
+        margin-top: 2rem !important;
+    }
+
+    .perspective-element {
+        transform: none !important;
+        margin-top: 3rem;
+    }
+
+    .card-glass {
+        transform: none !important;
+        max-width: 400px;
+        margin: 0 auto;
+    }
+}
+
+/* Bento Grid Mobile Adjustments */
+@media (max-width: 768px) {
+    .reveal-card {
+        padding: 2rem !important;
+    }
+
+    .reveal-card h3 {
+        font-size: 1.5rem;
+    }
+
+    .reveal-card p.lead {
+        font-size: 1rem;
+    }
+}
+
+/* Fix for notification dropdown on small screens */
+@media (max-width: 480px) {
+    #notif-list-container {
+        position: fixed !important;
+        left: 5% !important;
+        top: 80px !important;
+        width: 90% !important;
+        transform: none !important;
+    }
+}
+
+/* Export helper */
+.exporting-mobile {
+    max-width: none !important;
+    overflow: visible !important;
+}
+
+.exporting-mobile .table-responsive {
+    overflow: visible !important;
+}
+
+/* Print & PDF Export Refinement */
+@media print {
+
+    /* Always hide interactive elements and unwanted decorations */
+    .btn,
+    .navbar,
+    .modal-header,
+    .modal-footer,
+    #mouse-glow,
+    .dropdown,
+    .locked-overlay,
+    .dropdown-menu {
+        display: none !important;
+    }
+
+    body {
+        background: #fff !important;
+        color: #000 !important;
+    }
+
+    /* Global styling for cards/grids on paper */
+    .card-glass {
+        background: #fff !important;
+        color: #000 !important;
+        border: 1px solid #ddd !important;
+        box-shadow: none !important;
+        transform: none !important;
+    }
+
+    .grid-cell {
+        border: 1px solid #ddd !important;
+        color: #000 !important;
+        background: #fff !important;
+    }
+
+    .grid-header {
+        background: #f8f9fa !important;
+        color: #000 !important;
+        font-weight: bold;
+    }
+
+    .discipline-tag {
+        background: #eee !important;
+        border: 1px solid #ccc !important;
+        color: #000 !important;
+    }
+
+    .text-info,
+    .text-secondary {
+        color: #555 !important;
+    }
+
+    /* 1. Modal is NOT open (Printing the "Meus Horários" Summary) */
+    body:not(.modal-open) main {
+        visibility: visible !important;
+        display: block !important;
+    }
+
+    /* 2. Modal IS open (Printing a specific schedule grid) */
+    body.modal-open main {
+        display: none !important;
+    }
+
+    body.modal-open .modal-content {
+        border: none !important;
+    }
+
+    body.modal-open #scheduleModal {
+        display: block !important;
+        position: static !important;
+        overflow: visible !important;
+    }
+
+    body.modal-open #schedule-capture-area {
+        visibility: visible !important;
+        display: block !important;
+        background: #fff !important;
+        color: #000 !important;
+        padding: 0 !important;
+        border: none !important;
+    }
+}
