@@ -1,16 +1,15 @@
 CREATE DATABASE IF NOT EXISTS organize_acad;
 USE organize_acad;
 
--- Roles Table
+-- Roles
 CREATE TABLE IF NOT EXISTS roles (
     id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(50) NOT NULL UNIQUE
 );
 
--- Initial Roles
 INSERT IGNORE INTO roles (name) VALUES ('User'), ('Admin'), ('Master');
 
--- Users Table
+-- Users
 CREATE TABLE IF NOT EXISTS users (
     id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
@@ -25,7 +24,7 @@ CREATE TABLE IF NOT EXISTS users (
     FOREIGN KEY (role_id) REFERENCES roles(id)
 );
 
--- Plans Table
+-- Plans 
 CREATE TABLE IF NOT EXISTS plans (
     id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(50) NOT NULL UNIQUE,
@@ -33,7 +32,7 @@ CREATE TABLE IF NOT EXISTS plans (
     schedule_limit INT NOT NULL
 );
 
--- Initial Plans
+-- Planos iniciais
 INSERT IGNORE INTO plans (name, price, schedule_limit) VALUES 
 ('Free', 0.00, 2),
 ('Standard', 300.00, 6),
@@ -60,7 +59,7 @@ CREATE TABLE IF NOT EXISTS schedules (
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
 
--- Notifications Table
+-- Notifications
 CREATE TABLE IF NOT EXISTS notifications (
     id INT AUTO_INCREMENT PRIMARY KEY,
     user_id INT NULL, -- NULL means send to ALL
@@ -70,7 +69,7 @@ CREATE TABLE IF NOT EXISTS notifications (
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
 
--- Blacklist Table
+-- Blacklist
 CREATE TABLE IF NOT EXISTS blacklist (
     id INT AUTO_INCREMENT PRIMARY KEY,
     email VARCHAR(255) UNIQUE,
